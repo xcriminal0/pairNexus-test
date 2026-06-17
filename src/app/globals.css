@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 224 47% 18%;
+    --card: 0 0% 100%;
+    --card-foreground: 224 47% 18%;
+    --primary: 217 91% 35%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 214 56% 94%;
+    --secondary-foreground: 224 47% 18%;
+    --muted: 214 40% 96%;
+    --muted-foreground: 215 20% 46%;
+    --accent: 212 100% 96%;
+    --accent-foreground: 217 91% 35%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214 32% 89%;
+    --input: 214 32% 89%;
+    --ring: 198 100% 46%;
+    --radius: 0.5rem;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* TipTap placeholder styling: when the editor is empty, show the
+   data-placeholder attribute we set on the editor's class options. */
+.ProseMirror p.is-editor-empty:first-child::before,
+.ProseMirror p:empty::before {
+  color: hsl(var(--muted-foreground));
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+/* Subtle skeleton shimmer used while documents load from localStorage. */
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+.skeleton {
+  background: linear-gradient(90deg, hsl(var(--muted)) 0%, hsl(var(--accent)) 50%, hsl(var(--muted)) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+  border-radius: var(--radius);
+}
